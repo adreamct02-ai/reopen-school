@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>다시 여는 학교 - 내 자리 찾기</title>
-<meta name="description" content="폐교가 10만 명이 모이면 다시 열려요. 내 책상을 찾아보세요. (시제품, 예시 데이터)">
+<meta name="description" content="폐교가 10만 명이 모이면 다시 열려요. 팔로우하고 댓글을 남기면 내 책상이 생겨요. 아이디로 내 자리를 찾아보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="다시 여는 학교">
 <meta property="og:description" content="전교생 10만 명이 모이면 개교식. 내 자리 찾기">
@@ -13,33 +13,30 @@
 <link rel="icon" href="profile.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* layout: one phone-width column; search, then the student card and the 25-desk classroom */
 :root{--bg:#f1ead9;--surface:#fffdf6;--ink:#1d2b24;--muted:#5d6b62;--line:#d5cbb0;--board:#1f4d3a;--chalk:#eef6ee;--accent:#f2b705;--on-accent:#1d2300;--desk:#d9b98a;--taken:#7d9c8b;--on-taken:#0d1c14;
 --display:'Jua','Noto Sans KR',sans-serif;--body:'Noto Sans KR',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201a;--surface:#182c24;--ink:#ecf3ec;--muted:#9db3a6;--line:#2e4a3d;--board:#0a1712;--chalk:#e4f0e6;--accent:#ffc933;--on-accent:#221a00;--desk:#4a4231;--taken:#4f7563;--on-taken:#f2fbf5;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10201a;--surface:#182c24;--ink:#ecf3ec;--muted:#9db3a6;--line:#2e4a3d;--board:#0a1712;--chalk:#e4f0e6;--accent:#ffc933;--on-accent:#221a00;--desk:#4a4231;--taken:#4f7563;--on-taken:#f2fbf5;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10201a;--surface:#182c24;--ink:#ecf3ec;--muted:#9db3a6;--line:#2e4a3d;--board:#0a1712;--chalk:#e4f0e6;--accent:#ffc933;--on-accent:#221a00;--desk:#4a4231;--taken:#4f7563;--on-taken:#f2fbf5;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
 main{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:20px}
 header{background:var(--board);color:var(--chalk);border:6px solid #9a6b3f;border-radius:10px;padding:16px;text-align:center}
 header h1{font-size:30px}
 header p{margin:4px 0 0}
 .note{font-size:13px;color:var(--muted);margin:0;text-align:center}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px}
-nav button{font-family:var(--display);font-size:18px}
+nav button{font-family:var(--display);font-size:17px;padding:10px 4px}
 nav button[aria-selected="true"],.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{display:flex;flex-direction:column;gap:14px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 label{font-weight:700}
 .search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 input{font:inherit;width:100%;min-width:0;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .go{font-family:var(--display);font-size:18px;padding-inline:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chips button{padding:6px 10px;font-size:13px;border-width:1px}
 .msg{margin:0;font-weight:500}
 .card{background:var(--surface);border:2px solid var(--board);border-radius:16px;overflow:hidden}
 .card .top{background:var(--board);color:var(--chalk);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -58,7 +55,7 @@ input{font:inherit;width:100%;min-width:0;padding:12px;border-radius:10px;border
 .desk{aspect-ratio:1/.82;padding:2px;border:0;border-radius:8px;background:var(--desk);color:var(--ink);font-size:11px;line-height:1.2;overflow:hidden;font-variant-numeric:tabular-nums}
 .desk.taken{background:var(--taken);color:var(--on-taken)}
 .desk.found{background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:0 0 0 3px var(--board)}
-#guide .desk{display:flex;align-items:center;justify-content:center}
+#guide .desk{display:flex;align-items:center;justify-content:center;cursor:default}
 #guide .desk.pick{background:var(--accent);color:var(--on-accent);font-family:var(--display);font-size:24px}
 .seats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .seats li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
@@ -72,6 +69,12 @@ input{font:inherit;width:100%;min-width:0;padding:12px;border-radius:10px;border
 .small{font-size:13px;color:var(--muted);margin:0}
 .roles{display:flex;flex-wrap:wrap;gap:6px}
 .roles span{border:1px solid var(--line);border-radius:99px;padding:4px 11px;background:var(--bg)}
+.lit{color:var(--on-accent);background:var(--accent);border-radius:99px;padding:0 8px;font-size:12px;font-weight:700;margin-left:6px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0}
+a{color:inherit}
 </style>
 </head>
 <body>
@@ -80,142 +83,154 @@ input{font:inherit;width:100%;min-width:0;padding:12px;border-radius:10px;border
     <h1>다시 여는 학교</h1>
     <p>전교생 10만 명이 모이면 개교식</p>
   </header>
-  <p class="note">시제품입니다. 학생, 인원, 역할은 모두 지어낸 예시예요.</p>
+  <p class="note">가상의 이야기예요. 실제 학교와 관련이 없어요.</p>
   <nav role="tablist">
-    <button type="button" id="tabSeat" role="tab" aria-selected="true">내 자리 찾기</button>
+    <button type="button" id="tabSeat" role="tab" aria-selected="true">내 자리</button>
     <button type="button" id="tabSchool" role="tab" aria-selected="false">학교 현황</button>
+    <button type="button" id="tabFaq" role="tab" aria-selected="false">안내</button>
   </nav>
 
   <section id="viewSeat">
+    <div class="panel">
+      <h2>어디 앉을래?</h2>
+      <div class="blackboard">칠판</div>
+      <div class="sides"><span>← 창가</span><span>복도 →</span></div>
+      <div class="room" id="guide" aria-hidden="true"></div>
+      <ul class="seats" id="seatList"></ul>
+      <p style="margin:0"><b>인스타 댓글에 A~E 중 하나만 남기면 끝이에요.</b> 하고 싶은 역할도 같이 쓰면 좋아요.</p>
+      <div class="roles"><span>D</span><span>E, 매점 사장</span><span>C 급식실 고양이</span></div>
+      <p class="small">우리가 확인해서 앉혀 드려요. 몇 관 몇 층 몇 반인지는 정해 드려요. 반영되는 데 하루 정도 걸릴 수 있어요. 반영된 뒤에 아래에서 아이디로 찾을 수 있어요.</p>
+    </div>
     <form class="panel" id="form">
-      <label for="q">내 인스타 아이디</label>
+      <label for="q">내 자리 찾기: 인스타 아이디</label>
       <div class="search">
-        <input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="@아이디">
+        <input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="31" placeholder="@아이디">
         <button class="go" type="submit">찾기</button>
       </div>
-      <div class="chips" id="chips"><span class="small">예시로 보기</span></div>
-      <p class="msg" id="msg" aria-live="polite">아래는 예시 학생증이에요.</p>
+      <p class="msg" id="msg" aria-live="polite"></p>
     </form>
-    <div class="card" id="card"></div>
-    <div class="panel" id="roomPanel">
+    <div class="card" id="card" hidden></div>
+    <div class="panel" id="roomPanel" hidden>
       <h2 id="roomTitle"></h2>
       <div class="blackboard">칠판</div>
       <div class="sides"><span>← 창가</span><span>복도 →</span></div>
       <div class="room" id="room"></div>
       <p class="small" id="deskInfo">책상을 누르면 누가 앉는지 보여요.</p>
     </div>
-    <div class="panel">
-      <h2>자리 안내: 어디 앉을래?</h2>
-      <div class="blackboard">칠판</div>
-      <div class="sides"><span>← 창가</span><span>복도 →</span></div>
-      <div class="room" id="guide" aria-hidden="true"></div>
-      <ul class="seats" id="seatList"></ul>
-      <p style="margin:0"><b>인스타 댓글에 A~E 중 하나만 남기면 끝이에요.</b> 하고 싶은 역할도 같이 쓰면 좋아요.</p>
-      <div class="roles"><span>A</span><span>E요</span><span>D, 매점 사장</span><span>C 급식실 고양이</span></div>
-      <p class="small">우리가 확인해서 앉혀 드려요. 같은 자리 종류가 교실마다 하나씩 있고, 몇 관 몇 층 몇 반인지는 정해 드려요. 반영된 뒤에 위에서 아이디로 찾을 수 있어요.</p>
-    </div>
   </section>
 
   <section id="viewSchool" hidden>
     <div class="panel">
-      <span class="k">지금 전교생 (예시)</span>
-      <div class="big" id="total"></div>
+      <span class="k">지금 전교생</span>
+      <div class="big" id="total">-</div>
       <div class="bar"><i id="totalBar"></i></div>
       <p class="small" id="next"></p>
+      <p class="small" id="updated"></p>
     </div>
-    <div class="panel"><h2>건물</h2><p class="small">1만 명이 모일 때마다 건물 하나에 불이 켜져요.</p><div id="buildings" style="display:flex;flex-direction:column;gap:12px"></div></div>
-    <div class="panel"><h2>우리 학교 역할</h2><div class="roles" id="roles"></div></div>
+    <div class="panel"><h2>건물</h2><p class="small">전교생이 1만 명 늘 때마다 건물 하나에 불이 켜져요.</p><div id="buildings" style="display:flex;flex-direction:column;gap:12px"></div></div>
+    <div class="panel"><h2>우리 학교 역할</h2><div class="roles" id="roles"></div><p class="small" id="rolesEmpty" hidden>아직 역할이 없어요. 댓글에 하고 싶은 역할을 써 주세요.</p></div>
+  </section>
+
+  <section id="viewFaq" hidden>
+    <div class="panel">
+      <h2>자주 묻는 질문</h2>
+      <div>
+        <details open><summary>어떻게 참여해요?</summary><p>인스타그램 <a href="https://www.instagram.com/reope_nschool/" rel="noopener">@reope_nschool</a>을 팔로우하고, 영상 댓글에 A~E 중 앉고 싶은 자리를 남겨 주세요. 하고 싶은 역할도 같이 쓰면 좋아요.</p></details>
+        <details><summary>자리는 어떻게 정해져요?</summary><p>댓글을 확인해서 우리가 직접 앉혀 드려요. 원하는 자리가 이미 차 있으면 가까운 자리로 정해요. 몇 관 몇 층 몇 반인지는 정해 드려요.</p></details>
+        <details><summary>제 아이디가 공개되나요?</summary><p>이 사이트에는 아이디를 그대로 올리지 않아요. 내 아이디를 입력한 사람만 내 자리를 볼 수 있고, 이웃은 앞 글자만 보여요. 영상에서도 아이디는 일부를 가려요.</p></details>
+        <details><summary>빼고 싶어요.</summary><p>인스타그램 DM으로 알려 주세요. 명단에서 지우고 다시 앉히지 않아요.</p></details>
+        <details><summary>적으면 안 되는 것은요?</summary><p>실명, 실제 학교, 사진, 연락처는 적지 마세요. 가상의 이야기이고, 실제 폐교에는 들어가지 마세요.</p></details>
+        <details><summary>목소리는 사람인가요?</summary><p>영상의 목소리는 AI로 만들었어요.</p></details>
+      </div>
+    </div>
   </section>
 </main>
+<script src="hash.js"></script>
 <script>
 const B_NAMES=['본관','급식관','체육관','음악관','미술관','과학관','도서관','방송관','옥상 별관','구관'];
 const DESK_NAMES={1:'햇살 맨 앞',2:'분필가루석',3:'교탁 앞',4:'발표 단골석',5:'앞문 옆',6:'창가 둘째 줄',10:'복도창 옆',11:'창밖 구경석',13:'한가운데',16:'커튼석',21:'창가 맨 뒤',23:'난로 옆',24:'사물함 앞',25:'뒷문 옆'};
 const SEATS=[['A',21,'창가 맨 뒤','몰래 자기 최고예요. 대신 창문 담당이에요.'],['B',3,'교탁 앞','힌트가 제일 잘 들려요. 대신 선생님과 눈이 자주 마주쳐요.'],['C',13,'한가운데','어디서든 친구를 사귀기 좋아요. 대신 딴짓은 어려워요.'],['D',23,'난로 옆','겨울에 따뜻해요. 대신 졸음을 참아야 해요.'],['E',25,'뒷문 옆','매점에 제일 빨리 가요. 그런데 8시 40분이 되면, 이 자리에서는 발소리가 먼저 들려요.']];
-const MAX=100000;
 const toNum=(b,f,c,d)=>(b-1)*10000+(f-1)*1000+(c-1)*25+d;
 const place=n=>({b:Math.floor((n-1)/10000)+1,f:Math.floor((n-1)%10000/1000)+1,c:Math.floor((n-1)%1000/25)+1,d:(n-1)%25+1});
-const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h};
-
-/* made-up students. in the real site this list comes from the comments we processed */
-const ROLE_SEED=['반장','매점 사장','급식 메뉴 위원','급식실 고양이','방송부 DJ','졸음 감시원','축구부','보건 선생님','분실물 감정사','잠자는 애','사서','운동장 비둘기'];
-const students=new Map();
-const byName=new Map();
-function add(n,name,role,how){students.set(n,{name,role,how});byName.set(name,n)}
-(function seed(){
-  [21,3,23,1,4,6,9,13,16,25,18].forEach((n,i)=>add(n,'예시학생'+String(i+1).padStart(3,'0'),i===0?'매점 사장':i%2?'':ROLE_SEED[(i+2)%ROLE_SEED.length],'댓글 신청'));
-  for(let i=12;i<=320;i++){
-    let n=hash('seed'+i)%(i%3?3000:100000)+1;
-    while(students.has(n))n=n%MAX+1;
-    add(n,'예시학생'+String(i).padStart(3,'0'),hash('r'+i)%3?'':ROLE_SEED[hash('x'+i)%ROLE_SEED.length],hash('h'+i)%2?'댓글 신청':'자동 배정');
-  }
-})();
-
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const deskName=d=>DESK_NAMES[d]||(Math.floor((d-1)/5)+1)+'번째 줄 책상';
 const pad=n=>String(n).padStart(5,'0');
+let DATA=null, byKey=new Map(), byNum=new Map(), MAX=100000, SALT='';
+let myId='';
 
-function drawCard(n){
-  const s=students.get(n), p=place(n), c=$('card'); c.textContent='';
-  const top=el('div','top'); top.append(el('b','',B_NAMES[p.b-1]+' 학생증'),el('span','',s.how));
+function load(){
+  return fetch('data/students.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+    DATA=d;MAX=d.max||100000;SALT=d.salt;
+    for(const [k,n,m,r] of d.rows){const s={n,mask:m,role:r};byKey.set(k,s);byNum.set(n,s)}
+  });
+}
+function drawCard(s){
+  const p=place(s.n), c=$('card'); c.textContent='';
+  const top=el('div','top'); top.append(el('b','',B_NAMES[p.b-1]+' 학생증'),el('span','','@'+myId));
   const box=el('div','in');
   const cell=(k,v,wide)=>{const d=el('div',wide?'wide':'');d.append(el('div','k',k),el('div','v',v));box.append(d)};
-  box.append(el('div','num','#'+pad(n)));
+  box.append(el('div','num','#'+pad(s.n)));
   const t=el('div','wide'); t.append(el('span','tag',deskName(p.d))); box.append(t);
-  cell('이름',s.name); cell('역할',s.role||'학생');
-  cell('위치',B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반 '+p.d+'번 책상',true);
+  cell('역할',s.role||'학생'); cell('책상',p.d+'번');
+  cell('위치',B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반',true);
   const first=toNum(p.b,p.f,p.c,1), dist=k=>{const d=k-first+1;return Math.abs(Math.floor((d-1)/5)-Math.floor((p.d-1)/5))+Math.abs((d-1)%5-(p.d-1)%5)};
-  const nb=[...Array(25)].map((_,i)=>first+i).filter(k=>k!==n&&students.has(k)).sort((a,b)=>dist(a)-dist(b)).slice(0,4);
-  cell('가까운 이웃',nb.length?nb.map(k=>students.get(k).name).join(', '):'아직 없어요. 첫 번째 학생이에요.',true);
+  const nb=[...Array(25)].map((_,i)=>first+i).filter(k=>k!==s.n&&byNum.has(k)).sort((a,b)=>dist(a)-dist(b)).slice(0,4);
+  cell('가까운 이웃',nb.length?nb.map(k=>byNum.get(k).mask).join(', '):'아직 없어요. 첫 번째 이웃을 기다려요.',true);
   c.append(top,box);
 }
-function drawRoom(n){
-  const p=place(n), first=toNum(p.b,p.f,p.c,1);
+function drawRoom(s){
+  const p=place(s.n), first=toNum(p.b,p.f,p.c,1);
   $('roomTitle').textContent=B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반';
   const room=$('room'); room.textContent='';
   for(let i=0;i<25;i++){
-    const k=first+i, s=students.get(k);
-    const b=el('button','desk'+(s?' taken':'')+(k===n?' found':''),s?(k===n?'여기':'학생'):String(i+1));
+    const k=first+i, o=byNum.get(k);
+    const b=el('button','desk'+(o?' taken':'')+(k===s.n?' found':''),o?(k===s.n?'여기':'학생'):String(i+1));
     b.type='button';
-    b.setAttribute('aria-label',(i+1)+'번 책상, '+deskName(i+1)+(s?', '+s.name:', 빈자리'));
-    b.addEventListener('click',()=>{
-      if(s){show(k);$('msg').textContent=s.name+'의 학생증이에요.'}
-      $('deskInfo').textContent=deskName(i+1)+' (학번 '+k+'): '+(s?s.name+(s.role?', '+s.role:''):'아직 빈자리');
-    });
+    b.setAttribute('aria-label',(i+1)+'번 책상, '+deskName(i+1)+(o?(k===s.n?', 내 자리':', '+o.mask):', 빈자리'));
+    b.addEventListener('click',()=>{$('deskInfo').textContent=deskName(i+1)+' (학번 '+k+'): '+(k===s.n?'내 자리':o?o.mask+(o.role?', '+o.role:''):'아직 빈자리')});
     room.append(b);
   }
 }
-function show(n){$('card').hidden=false;$('roomPanel').hidden=false;drawCard(n);drawRoom(n)}
-function drawSchool(){
-  const total=students.size;
-  $('total').textContent=total.toLocaleString()+'명';
-  $('totalBar').style.width=Math.max(1,total/MAX*100)+'%';
-  $('next').textContent='첫 건물 점등까지 '+Math.max(0,10000-total).toLocaleString()+'명, 개교식까지 '+(MAX-total).toLocaleString()+'명';
-  const per=Array(10).fill(0), roles=new Map();
-  for(const [n,s] of students){per[place(n).b-1]++;if(s.role)roles.set(s.role,(roles.get(s.role)||0)+1)}
-  const list=$('buildings'); list.textContent='';
-  per.forEach((v,i)=>{const r=el('div','row');const bar=el('div','bar'),fill=el('i');fill.style.width=(v?Math.max(1,v/100):0)+'%';bar.append(fill);
-    r.append(el('span','v',B_NAMES[i]),el('span','small',v.toLocaleString()+' / 10,000석'),bar);list.append(r)});
-  const box=$('roles'); box.textContent='';
-  [...roles].sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>box.append(el('span','',k+' '+v+'명')));
-}
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const q=$('q').value.trim().replace(/^@/,'').toLowerCase();
-  if(!q){$('msg').textContent='인스타 아이디를 입력해 주세요.';return}
-  const n=byName.get(q);
+function find(raw){
+  const id=raw.trim().replace(/^@/,'').toLowerCase();
+  if(!id){$('msg').textContent='인스타 아이디를 입력해 주세요.';return}
+  if(!/^[a-z0-9._]{1,30}$/.test(id)){$('msg').textContent='아이디는 영문, 숫자, 밑줄(_), 마침표(.)만 쓸 수 있어요.';return}
+  if(!DATA){$('msg').textContent='명단을 아직 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.';return}
+  const s=byKey.get(SchoolHash.key(SALT,id));
   $('deskInfo').textContent='책상을 누르면 누가 앉는지 보여요.';
-  if(!n){$('card').hidden=true;$('roomPanel').hidden=true;$('msg').textContent='아직 자리가 없어요. 아이디를 확인하거나, 인스타 영상에 원하는 자리를 댓글로 남겨 주세요.';return}
-  show(n);$('msg').textContent='자리를 찾았어요.';
-});
-['예시학생001','예시학생002','예시학생005'].forEach(t=>{
-  const b=el('button','',t);b.type='button';b.addEventListener('click',()=>{$('q').value=t;$('form').requestSubmit()});$('chips').append(b)});
-function tab(seat){$('viewSeat').hidden=!seat;$('viewSchool').hidden=seat;$('tabSeat').setAttribute('aria-selected',seat);$('tabSchool').setAttribute('aria-selected',!seat)}
-$('tabSeat').addEventListener('click',()=>tab(true));
-$('tabSchool').addEventListener('click',()=>tab(false));
+  if(!s){$('card').hidden=true;$('roomPanel').hidden=true;$('msg').textContent='아직 자리가 없어요. 영상에 A~E를 댓글로 남기고 하루 정도 기다려 주세요. 이미 남기셨다면 아이디를 다시 확인해 주세요.';return}
+  myId=id;drawCard(s);drawRoom(s);$('card').hidden=false;$('roomPanel').hidden=false;$('msg').textContent='자리를 찾았어요.';
+}
+function drawSchool(){
+  const rows=DATA?DATA.rows:[], total=rows.length;
+  $('total').textContent=total.toLocaleString()+'명';
+  $('totalBar').style.width=(total?Math.max(1,total/MAX*100):0)+'%';
+  const next=(Math.floor(total/10000)+1)*10000;
+  $('next').textContent=total>=MAX?'모두 모였어요. 개교식을 준비해요.':'다음 건물 점등까지 '+(next-total).toLocaleString()+'명, 개교식까지 '+(MAX-total).toLocaleString()+'명';
+  $('updated').textContent=DATA?'마지막 반영: '+DATA.updated:'명단을 불러오지 못했어요.';
+  const per=Array(10).fill(0), roles=new Map();
+  for(const [,n,,r] of rows){per[place(n).b-1]++;if(r)roles.set(r,(roles.get(r)||0)+1)}
+  const list=$('buildings'); list.textContent='';
+  per.forEach((v,i)=>{const r=el('div','row');const head=el('span','v',B_NAMES[i]);if(total>=(i+1)*10000)head.append(el('span','lit','불 켜짐'));
+    const bar=el('div','bar'),fill=el('i');fill.style.width=(v?Math.max(1,v/100):0)+'%';bar.append(fill);
+    r.append(head,el('span','small',v.toLocaleString()+' / 10,000석'),bar);list.append(r)});
+  const box=$('roles'); box.textContent='';
+  const sorted=[...roles].sort((a,b)=>b[1]-a[1]).slice(0,40);
+  sorted.forEach(([k,v])=>box.append(el('span','',k+' '+v+'명')));
+  $('rolesEmpty').hidden=sorted.length>0;
+}
+function tab(name){
+  for(const [n,v] of [['Seat','viewSeat'],['School','viewSchool'],['Faq','viewFaq']]){$(v).hidden=n!==name;$('tab'+n).setAttribute('aria-selected',n===name)}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();find($('q').value)});
+$('tabSeat').addEventListener('click',()=>tab('Seat'));
+$('tabSchool').addEventListener('click',()=>tab('School'));
+$('tabFaq').addEventListener('click',()=>tab('Faq'));
 for(let d=1;d<=25;d++){const s=SEATS.find(x=>x[1]===d);$('guide').append(el('div','desk'+(s?' pick':''),s?s[0]:''))}
 SEATS.forEach(([k,,name,desc])=>{const li=el('li'),body=el('div');body.append(el('b','',name),el('span','',desc));li.append(el('span','letter',k),body);$('seatList').append(li)});
-show(21);drawSchool();
+drawSchool();
+load().then(()=>{drawSchool();const q=new URLSearchParams(location.search).get('id');if(q){$('q').value=q;find(q)}}).catch(()=>{$('msg').textContent='명단을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'});
 </script>
 </body>
 </html>
