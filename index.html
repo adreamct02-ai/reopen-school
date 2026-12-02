@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다시 여는 학교 - 내 자리 찾기</title>
+<meta name="description" content="폐교가 10만 명이 모이면 다시 열려요. 내 책상을 찾아보세요. (시제품, 예시 데이터)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="다시 여는 학교">
+<meta property="og:description" content="전교생 10만 명이 모이면 개교식. 내 자리 찾기">
+<meta property="og:image" content="profile.png">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="profile.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* layout: one phone-width column; search, then the student card and the 25-desk classroom */
+:root{--bg:#f1ead9;--surface:#fffdf6;--ink:#1d2b24;--muted:#5d6b62;--line:#d5cbb0;--board:#1f4d3a;--chalk:#eef6ee;--accent:#f2b705;--on-accent:#1d2300;--desk:#d9b98a;--taken:#7d9c8b;--on-taken:#0d1c14;
+--display:'Jua','Noto Sans KR',sans-serif;--body:'Noto Sans KR',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201a;--surface:#182c24;--ink:#ecf3ec;--muted:#9db3a6;--line:#2e4a3d;--board:#0a1712;--chalk:#e4f0e6;--accent:#ffc933;--on-accent:#221a00;--desk:#4a4231;--taken:#4f7563;--on-taken:#f2fbf5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10201a;--surface:#182c24;--ink:#ecf3ec;--muted:#9db3a6;--line:#2e4a3d;--board:#0a1712;--chalk:#e4f0e6;--accent:#ffc933;--on-accent:#221a00;--desk:#4a4231;--taken:#4f7563;--on-taken:#f2fbf5;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+main{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+header{background:var(--board);color:var(--chalk);border:6px solid #9a6b3f;border-radius:10px;padding:16px;text-align:center}
+header h1{font-size:30px}
+header p{margin:4px 0 0}
+.note{font-size:13px;color:var(--muted);margin:0;text-align:center}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px}
+nav button{font-family:var(--display);font-size:18px}
+nav button[aria-selected="true"],.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+label{font-weight:700}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+input{font:inherit;width:100%;min-width:0;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{font-family:var(--display);font-size:18px;padding-inline:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips button{padding:6px 10px;font-size:13px;border-width:1px}
+.msg{margin:0;font-weight:500}
+.card{background:var(--surface);border:2px solid var(--board);border-radius:16px;overflow:hidden}
+.card .top{background:var(--board);color:var(--chalk);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .top b{font-family:var(--display);font-weight:400;font-size:20px}
+.card .top span{font-size:12px}
+.card .in{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.card .in>div{min-width:0;overflow-wrap:anywhere}
+.k{font-size:12px;color:var(--muted)}
+.v{font-weight:700}
+.num{grid-column:1/-1;font-family:var(--display);font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px}
+.wide{grid-column:1/-1}
+.blackboard{background:var(--board);color:var(--chalk);border-radius:8px;text-align:center;padding:6px;font-family:var(--display)}
+.sides{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.room{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.desk{aspect-ratio:1/.82;padding:2px;border:0;border-radius:8px;background:var(--desk);color:var(--ink);font-size:11px;line-height:1.2;overflow:hidden;font-variant-numeric:tabular-nums}
+.desk.taken{background:var(--taken);color:var(--on-taken)}
+.desk.found{background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:0 0 0 3px var(--board)}
+#guide .desk{display:flex;align-items:center;justify-content:center}
+#guide .desk.pick{background:var(--accent);color:var(--on-accent);font-family:var(--display);font-size:24px}
+.seats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.seats li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.seats .letter{width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-family:var(--display);font-size:20px;display:flex;align-items:center;justify-content:center}
+.seats b{display:block}
+.big{font-family:var(--display);font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.row .bar{grid-column:1/-1}
+.small{font-size:13px;color:var(--muted);margin:0}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.roles span{border:1px solid var(--line);border-radius:99px;padding:4px 11px;background:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>다시 여는 학교</h1>
+    <p>전교생 10만 명이 모이면 개교식</p>
+  </header>
+  <p class="note">시제품입니다. 학생, 인원, 역할은 모두 지어낸 예시예요.</p>
+  <nav role="tablist">
+    <button type="button" id="tabSeat" role="tab" aria-selected="true">내 자리 찾기</button>
+    <button type="button" id="tabSchool" role="tab" aria-selected="false">학교 현황</button>
+  </nav>
+
+  <section id="viewSeat">
+    <form class="panel" id="form">
+      <label for="q">내 인스타 아이디</label>
+      <div class="search">
+        <input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="@아이디">
+        <button class="go" type="submit">찾기</button>
+      </div>
+      <div class="chips" id="chips"><span class="small">예시로 보기</span></div>
+      <p class="msg" id="msg" aria-live="polite">아래는 예시 학생증이에요.</p>
+    </form>
+    <div class="card" id="card"></div>
+    <div class="panel" id="roomPanel">
+      <h2 id="roomTitle"></h2>
+      <div class="blackboard">칠판</div>
+      <div class="sides"><span>← 창가</span><span>복도 →</span></div>
+      <div class="room" id="room"></div>
+      <p class="small" id="deskInfo">책상을 누르면 누가 앉는지 보여요.</p>
+    </div>
+    <div class="panel">
+      <h2>자리 안내: 어디 앉을래?</h2>
+      <div class="blackboard">칠판</div>
+      <div class="sides"><span>← 창가</span><span>복도 →</span></div>
+      <div class="room" id="guide" aria-hidden="true"></div>
+      <ul class="seats" id="seatList"></ul>
+      <p style="margin:0"><b>인스타 댓글에 A~E 중 하나만 남기면 끝이에요.</b> 하고 싶은 역할도 같이 쓰면 좋아요.</p>
+      <div class="roles"><span>A</span><span>E요</span><span>D, 매점 사장</span><span>C 급식실 고양이</span></div>
+      <p class="small">우리가 확인해서 앉혀 드려요. 같은 자리 종류가 교실마다 하나씩 있고, 몇 관 몇 층 몇 반인지는 정해 드려요. 반영된 뒤에 위에서 아이디로 찾을 수 있어요.</p>
+    </div>
+  </section>
+
+  <section id="viewSchool" hidden>
+    <div class="panel">
+      <span class="k">지금 전교생 (예시)</span>
+      <div class="big" id="total"></div>
+      <div class="bar"><i id="totalBar"></i></div>
+      <p class="small" id="next"></p>
+    </div>
+    <div class="panel"><h2>건물</h2><p class="small">1만 명이 모일 때마다 건물 하나에 불이 켜져요.</p><div id="buildings" style="display:flex;flex-direction:column;gap:12px"></div></div>
+    <div class="panel"><h2>우리 학교 역할</h2><div class="roles" id="roles"></div></div>
+  </section>
+</main>
+<script>
+const B_NAMES=['본관','급식관','체육관','음악관','미술관','과학관','도서관','방송관','옥상 별관','구관'];
+const DESK_NAMES={1:'햇살 맨 앞',2:'분필가루석',3:'교탁 앞',4:'발표 단골석',5:'앞문 옆',6:'창가 둘째 줄',10:'복도창 옆',11:'창밖 구경석',13:'한가운데',16:'커튼석',21:'창가 맨 뒤',23:'난로 옆',24:'사물함 앞',25:'뒷문 옆'};
+const SEATS=[['A',21,'창가 맨 뒤','몰래 자기 최고예요. 대신 창문 담당이에요.'],['B',3,'교탁 앞','힌트가 제일 잘 들려요. 대신 선생님과 눈이 자주 마주쳐요.'],['C',13,'한가운데','어디서든 친구를 사귀기 좋아요. 대신 딴짓은 어려워요.'],['D',23,'난로 옆','겨울에 따뜻해요. 대신 졸음을 참아야 해요.'],['E',25,'뒷문 옆','매점에 제일 빨리 가요. 그런데 8시 40분이 되면, 이 자리에서는 발소리가 먼저 들려요.']];
+const MAX=100000;
+const toNum=(b,f,c,d)=>(b-1)*10000+(f-1)*1000+(c-1)*25+d;
+const place=n=>({b:Math.floor((n-1)/10000)+1,f:Math.floor((n-1)%10000/1000)+1,c:Math.floor((n-1)%1000/25)+1,d:(n-1)%25+1});
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h};
+
+/* made-up students. in the real site this list comes from the comments we processed */
+const ROLE_SEED=['반장','매점 사장','급식 메뉴 위원','급식실 고양이','방송부 DJ','졸음 감시원','축구부','보건 선생님','분실물 감정사','잠자는 애','사서','운동장 비둘기'];
+const students=new Map();
+const byName=new Map();
+function add(n,name,role,how){students.set(n,{name,role,how});byName.set(name,n)}
+(function seed(){
+  [21,3,23,1,4,6,9,13,16,25,18].forEach((n,i)=>add(n,'예시학생'+String(i+1).padStart(3,'0'),i===0?'매점 사장':i%2?'':ROLE_SEED[(i+2)%ROLE_SEED.length],'댓글 신청'));
+  for(let i=12;i<=320;i++){
+    let n=hash('seed'+i)%(i%3?3000:100000)+1;
+    while(students.has(n))n=n%MAX+1;
+    add(n,'예시학생'+String(i).padStart(3,'0'),hash('r'+i)%3?'':ROLE_SEED[hash('x'+i)%ROLE_SEED.length],hash('h'+i)%2?'댓글 신청':'자동 배정');
+  }
+})();
+
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const deskName=d=>DESK_NAMES[d]||(Math.floor((d-1)/5)+1)+'번째 줄 책상';
+const pad=n=>String(n).padStart(5,'0');
+
+function drawCard(n){
+  const s=students.get(n), p=place(n), c=$('card'); c.textContent='';
+  const top=el('div','top'); top.append(el('b','',B_NAMES[p.b-1]+' 학생증'),el('span','',s.how));
+  const box=el('div','in');
+  const cell=(k,v,wide)=>{const d=el('div',wide?'wide':'');d.append(el('div','k',k),el('div','v',v));box.append(d)};
+  box.append(el('div','num','#'+pad(n)));
+  const t=el('div','wide'); t.append(el('span','tag',deskName(p.d))); box.append(t);
+  cell('이름',s.name); cell('역할',s.role||'학생');
+  cell('위치',B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반 '+p.d+'번 책상',true);
+  const first=toNum(p.b,p.f,p.c,1), dist=k=>{const d=k-first+1;return Math.abs(Math.floor((d-1)/5)-Math.floor((p.d-1)/5))+Math.abs((d-1)%5-(p.d-1)%5)};
+  const nb=[...Array(25)].map((_,i)=>first+i).filter(k=>k!==n&&students.has(k)).sort((a,b)=>dist(a)-dist(b)).slice(0,4);
+  cell('가까운 이웃',nb.length?nb.map(k=>students.get(k).name).join(', '):'아직 없어요. 첫 번째 학생이에요.',true);
+  c.append(top,box);
+}
+function drawRoom(n){
+  const p=place(n), first=toNum(p.b,p.f,p.c,1);
+  $('roomTitle').textContent=B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반';
+  const room=$('room'); room.textContent='';
+  for(let i=0;i<25;i++){
+    const k=first+i, s=students.get(k);
+    const b=el('button','desk'+(s?' taken':'')+(k===n?' found':''),s?(k===n?'여기':'학생'):String(i+1));
+    b.type='button';
+    b.setAttribute('aria-label',(i+1)+'번 책상, '+deskName(i+1)+(s?', '+s.name:', 빈자리'));
+    b.addEventListener('click',()=>{
+      if(s){show(k);$('msg').textContent=s.name+'의 학생증이에요.'}
+      $('deskInfo').textContent=deskName(i+1)+' (학번 '+k+'): '+(s?s.name+(s.role?', '+s.role:''):'아직 빈자리');
+    });
+    room.append(b);
+  }
+}
+function show(n){$('card').hidden=false;$('roomPanel').hidden=false;drawCard(n);drawRoom(n)}
+function drawSchool(){
+  const total=students.size;
+  $('total').textContent=total.toLocaleString()+'명';
+  $('totalBar').style.width=Math.max(1,total/MAX*100)+'%';
+  $('next').textContent='첫 건물 점등까지 '+Math.max(0,10000-total).toLocaleString()+'명, 개교식까지 '+(MAX-total).toLocaleString()+'명';
+  const per=Array(10).fill(0), roles=new Map();
+  for(const [n,s] of students){per[place(n).b-1]++;if(s.role)roles.set(s.role,(roles.get(s.role)||0)+1)}
+  const list=$('buildings'); list.textContent='';
+  per.forEach((v,i)=>{const r=el('div','row');const bar=el('div','bar'),fill=el('i');fill.style.width=(v?Math.max(1,v/100):0)+'%';bar.append(fill);
+    r.append(el('span','v',B_NAMES[i]),el('span','small',v.toLocaleString()+' / 10,000석'),bar);list.append(r)});
+  const box=$('roles'); box.textContent='';
+  [...roles].sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>box.append(el('span','',k+' '+v+'명')));
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=$('q').value.trim().replace(/^@/,'').toLowerCase();
+  if(!q){$('msg').textContent='인스타 아이디를 입력해 주세요.';return}
+  const n=byName.get(q);
+  $('deskInfo').textContent='책상을 누르면 누가 앉는지 보여요.';
+  if(!n){$('card').hidden=true;$('roomPanel').hidden=true;$('msg').textContent='아직 자리가 없어요. 아이디를 확인하거나, 인스타 영상에 원하는 자리를 댓글로 남겨 주세요.';return}
+  show(n);$('msg').textContent='자리를 찾았어요.';
+});
+['예시학생001','예시학생002','예시학생005'].forEach(t=>{
+  const b=el('button','',t);b.type='button';b.addEventListener('click',()=>{$('q').value=t;$('form').requestSubmit()});$('chips').append(b)});
+function tab(seat){$('viewSeat').hidden=!seat;$('viewSchool').hidden=seat;$('tabSeat').setAttribute('aria-selected',seat);$('tabSchool').setAttribute('aria-selected',!seat)}
+$('tabSeat').addEventListener('click',()=>tab(true));
+$('tabSchool').addEventListener('click',()=>tab(false));
+for(let d=1;d<=25;d++){const s=SEATS.find(x=>x[1]===d);$('guide').append(el('div','desk'+(s?' pick':''),s?s[0]:''))}
+SEATS.forEach(([k,,name,desc])=>{const li=el('li'),body=el('div');body.append(el('b','',name),el('span','',desc));li.append(el('span','letter',k),body);$('seatList').append(li)});
+show(21);drawSchool();
+</script>
+</body>
+</html>
