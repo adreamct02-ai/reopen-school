@@ -26,9 +26,9 @@ header{background:var(--board);color:var(--chalk);border:6px solid #9a6b3f;borde
 header h1{font-size:30px}
 header p{margin:4px 0 0}
 .note{font-size:13px;color:var(--muted);margin:0;text-align:center}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px}
-nav button{font-family:var(--display);font-size:17px;padding:10px 4px}
+nav button{font-family:var(--display);font-size:15px;padding:10px 2px;white-space:nowrap}
 nav button[aria-selected="true"],.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{display:flex;flex-direction:column;gap:14px}
@@ -75,7 +75,7 @@ details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:700}
 details p{margin:8px 0 0}
 a{color:inherit}
-.dexitem{padding:10px 0;border-top:1px solid var(--line)}.dexitem:first-child{border-top:0}.dexitem b{font-size:16px}.dexitem .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dexitem .who span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px}
+.here{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.here span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;overflow-wrap:anywhere}.dexplace{font-family:var(--display);font-size:19px;margin:16px 0 2px;border-bottom:3px solid var(--accent)}.dexitem{padding:10px 0;border-top:1px solid var(--line)}.dexitem:first-child{border-top:0}.dexitem b{font-size:16px}.dexitem .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dexitem .who span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ a{color:inherit}
       <ul class="seats" id="seatList"></ul>
       <p style="margin:0"><b>인스타 댓글에 A~E 중 하나만 남기면 끝이에요.</b> 하고 싶은 역할도 같이 쓰면 좋아요.</p>
       <div class="roles"><span>D</span><span>E, 매점 사장</span><span>C 급식실 고양이</span></div>
-      <p class="small">우리가 확인해서 앉혀 드려요. 몇 관 몇 층 몇 반인지는 정해 드려요. 반영되는 데 하루 정도 걸릴 수 있어요. 반영된 뒤에 아래에서 아이디로 찾을 수 있어요.</p>
+      <p class="small">우리가 확인해서 앉혀 드려요. 몇 관 몇 층 몇 반인지는 정해 드려요. 역할을 쓰면 활동 장소도 생겨요. 반영되는 데 하루 정도 걸릴 수 있어요. 반영된 뒤에 아래에서 아이디로 찾을 수 있어요.</p>
     </div>
     <form class="panel" id="form">
       <label for="q">내 자리 찾기: 인스타 아이디</label>
@@ -129,7 +129,7 @@ a{color:inherit}
       <p class="small" id="next"></p>
       <p class="small" id="updated"></p>
     </div>
-    <div class="panel"><h2>건물</h2><p class="small">전교생이 1만 명 늘 때마다 건물 하나에 불이 켜져요.</p><div id="buildings" style="display:flex;flex-direction:column;gap:12px"></div></div>
+    <div class="panel"><h2>건물</h2><p class="small">교실 자리는 본관부터 차고, 역할이 있는 학생은 쉬는 시간에 각자의 장소로 가요. 전교생이 1만 명 늘 때마다 건물 하나에 불이 켜져요.</p><div id="buildings" style="display:flex;flex-direction:column;gap:12px"></div></div>
     <div class="panel"><h2>우리 학교 역할</h2><div class="roles" id="roles"></div><p class="small" id="rolesEmpty" hidden>아직 역할이 없어요. 댓글에 하고 싶은 역할을 써 주세요.</p></div>
   </section>
 
@@ -144,7 +144,7 @@ a{color:inherit}
       <div>
         <details open><summary>어떻게 참여해요?</summary><p>인스타그램 <a href="https://www.instagram.com/reope_nschool/" rel="noopener">@reope_nschool</a>을 팔로우하고, 영상 댓글에 A~E 중 앉고 싶은 자리를 남겨 주세요. 하고 싶은 역할도 같이 쓰면 좋아요.</p></details>
         <details><summary>자리는 어떻게 정해져요?</summary><p>댓글을 확인해서 우리가 직접 앉혀 드려요. 원하는 자리가 이미 차 있으면 가까운 자리로 정해요. 몇 관 몇 층 몇 반인지는 정해 드려요.</p></details>
-        <details><summary>제 아이디가 공개되나요?</summary><p>이 사이트에는 아이디를 그대로 올리지 않아요. 내 아이디를 입력한 사람만 내 자리를 볼 수 있고, 이웃은 앞 글자만 보여요. 영상에서도 아이디는 일부를 가려요.</p></details>
+        <details><summary>제 아이디가 공개되나요?</summary><p>네. 댓글을 남긴 아이디는 자리·역할과 함께 이 사이트와 영상에 그대로 나와요. 원하지 않으면 인스타그램 DM으로 알려 주세요.</p></details>
         <details><summary>빼고 싶어요.</summary><p>인스타그램 DM으로 알려 주세요. 명단에서 지우고 다시 앉히지 않아요.</p></details>
         <details><summary>적으면 안 되는 것은요?</summary><p>실명, 실제 학교, 사진, 연락처는 적지 마세요. 가상의 이야기이고, 실제 폐교에는 들어가지 마세요.</p></details>
         <details><summary>목소리는 사람인가요?</summary><p>영상의 목소리는 AI로 만들었어요.</p></details>
@@ -169,7 +169,7 @@ let myId='';
 function load(){
   return fetch('data/students.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
     DATA=d;MAX=d.max||100000;SALT=d.salt;
-    for(const [k,n,m,r] of d.rows){const s={n,mask:m,role:r};byKey.set(k,s);byNum.set(n,s)}
+    for(const [k,n,m,r,pb,ps] of d.rows){const s={n,mask:m,role:r,spot:pb?pb+' · '+ps:''};byKey.set(k,s);byNum.set(n,s)}
   });
 }
 function drawCard(s){
@@ -180,7 +180,8 @@ function drawCard(s){
   box.append(el('div','num','#'+pad(s.n)));
   const t=el('div','wide'); t.append(el('span','tag',deskName(p.d))); box.append(t);
   cell('역할',s.role||'학생'); cell('책상',p.d+'번');
-  cell('위치',B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반',true);
+  cell('교실 자리',B_NAMES[p.b-1]+' '+p.f+'층 '+p.c+'반',true);
+  cell('활동 장소',s.spot||'아직은 교실이에요. 댓글에 역할을 쓰면 생겨요.',true);
   const first=toNum(p.b,p.f,p.c,1), dist=k=>{const d=k-first+1;return Math.abs(Math.floor((d-1)/5)-Math.floor((p.d-1)/5))+Math.abs((d-1)%5-(p.d-1)%5)};
   const nb=[...Array(25)].map((_,i)=>first+i).filter(k=>k!==s.n&&byNum.has(k)).sort((a,b)=>dist(a)-dist(b)).slice(0,4);
   cell('가까운 이웃',nb.length?nb.map(k=>byNum.get(k).mask).join(', '):'아직 없어요. 첫 번째 이웃을 기다려요.',true);
@@ -221,21 +222,28 @@ function drawSchool(){
   const list=$('buildings'); list.textContent='';
   per.forEach((v,i)=>{const r=el('div','row');const head=el('span','v',B_NAMES[i]);if(total>=(i+1)*10000)head.append(el('span','lit','불 켜짐'));
     const bar=el('div','bar'),fill=el('i');fill.style.width=(v?Math.max(1,v/100):0)+'%';bar.append(fill);
-    r.append(head,el('span','small',v.toLocaleString()+' / 10,000석'),bar);list.append(r)});
+    r.append(head,el('span','small','교실 '+v.toLocaleString()+' / 10,000석'),bar);
+    const here=rows.filter(x=>x[4]===B_NAMES[i]).sort((a,b)=>a[1]-b[1]);
+    if(here.length){const w=el('div','here');here.forEach(x=>w.append(el('span','',x[3]+' @'+x[2])));r.append(w)}
+    list.append(r)});
   const box=$('roles'); box.textContent='';
   const sorted=[...roles].sort((a,b)=>b[1]-a[1]).slice(0,40);
   sorted.forEach(([k,v])=>box.append(el('span','',k+' '+v+'명')));
   $('rolesEmpty').hidden=sorted.length>0;
 }
 function drawDex(){
-  const rows=DATA?DATA.rows:[], by=new Map();
-  for(const [,n,m,r] of rows){if(!r)continue;if(!by.has(r))by.set(r,[]);by.get(r).push([m,n])}
+  const rows=DATA?DATA.rows:[], places=new Map();
+  for(const [,n,m,r,pb,ps] of rows){if(!r)continue;const b=pb||'교실';if(!places.has(b))places.set(b,new Map());const by=places.get(b);if(!by.has(r))by.set(r,{ps,list:[]});by.get(r).list.push([m,n])}
   const box=$('dex'); box.textContent='';
-  [...by].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')).forEach(([role,list])=>{
-    const it=el('div','dexitem');it.append(el('b','',role+(list.length>1?' ('+list.length+'명)':'')));
-    const who=el('div','who');list.sort((a,b)=>a[1]-b[1]).forEach(([m,n])=>who.append(el('span','','@'+m+' · '+n+'번')));
-    it.append(who);box.append(it)});
-  $('dexEmpty').hidden=by.size>0;
+  const order=k=>{const i=B_NAMES.indexOf(k);return i<0?99:i};
+  [...places].sort((a,b)=>order(a[0])-order(b[0])).forEach(([b,by])=>{
+    box.append(el('div','dexplace',b));
+    [...by].sort((a,c)=>c[1].list.length-a[1].list.length||a[0].localeCompare(c[0],'ko')).forEach(([role,{ps,list}])=>{
+      const it=el('div','dexitem');it.append(el('b','',role+(list.length>1?' ('+list.length+'명)':'')));
+      if(ps)it.append(el('div','k',ps));
+      const who=el('div','who');list.sort((x,y)=>x[1]-y[1]).forEach(([m,n])=>{const p=place(n);who.append(el('span','','@'+m+' · '+p.c+'반 '+p.d+'번 책상'))});
+      it.append(who);box.append(it)})});
+  $('dexEmpty').hidden=places.size>0;
 }
 function tab(name){
   for(const [n,v] of [['Seat','viewSeat'],['School','viewSchool'],['Dex','viewDex'],['Faq','viewFaq']]){$(v).hidden=n!==name;$('tab'+n).setAttribute('aria-selected',n===name)}
