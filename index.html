@@ -222,8 +222,9 @@ function drawSchool(){
   const list=$('buildings'); list.textContent='';
   per.forEach((v,i)=>{const r=el('div','row');const head=el('span','v',B_NAMES[i]);if(total>=(i+1)*10000)head.append(el('span','lit','불 켜짐'));
     const bar=el('div','bar'),fill=el('i');fill.style.width=(v?Math.max(1,v/100):0)+'%';bar.append(fill);
-    r.append(head,el('span','small','교실 '+v.toLocaleString()+' / 10,000석'),bar);
     const here=rows.filter(x=>x[4]===B_NAMES[i]).sort((a,b)=>a[1]-b[1]);
+    const parts=[];if(v)parts.push('교실 '+v.toLocaleString()+' / 10,000석');if(here.length)parts.push('활동 '+here.length+'명');
+    r.append(head,el('span','small',parts.join(' · ')||'아직 비어 있어요'));if(v)r.append(bar);
     if(here.length){const w=el('div','here');here.forEach(x=>w.append(el('span','',x[3]+' @'+x[2])));r.append(w)}
     list.append(r)});
   const box=$('roles'); box.textContent='';
@@ -233,15 +234,16 @@ function drawSchool(){
 }
 function drawDex(){
   const rows=DATA?DATA.rows:[], places=new Map();
-  for(const [,n,m,r,pb,ps] of rows){if(!r)continue;const b=pb||'교실';if(!places.has(b))places.set(b,new Map());const by=places.get(b);if(!by.has(r))by.set(r,{ps,list:[]});by.get(r).list.push([m,n])}
+  for(const [,n,m,r,pb,ps] of rows){if(!r)continue;const b=pb||'교실';if(!places.has(b))places.set(b,new Map());const by=places.get(b);if(!by.has(r))by.set(r,[]);by.get(r).push([m,n,ps])}
   const box=$('dex'); box.textContent='';
   const order=k=>{const i=B_NAMES.indexOf(k);return i<0?99:i};
   [...places].sort((a,b)=>order(a[0])-order(b[0])).forEach(([b,by])=>{
     box.append(el('div','dexplace',b));
-    [...by].sort((a,c)=>c[1].list.length-a[1].list.length||a[0].localeCompare(c[0],'ko')).forEach(([role,{ps,list}])=>{
+    [...by].sort((a,c)=>c[1].length-a[1].length||a[0].localeCompare(c[0],'ko')).forEach(([role,list])=>{
+      const same=list.every(x=>x[2]===list[0][2]),ps=same?list[0][2]:'';
       const it=el('div','dexitem');it.append(el('b','',role+(list.length>1?' ('+list.length+'명)':'')));
       if(ps)it.append(el('div','k',ps));
-      const who=el('div','who');list.sort((x,y)=>x[1]-y[1]).forEach(([m,n])=>{const p=place(n);who.append(el('span','','@'+m+' · '+p.c+'반 '+p.d+'번 책상'))});
+      const who=el('div','who');list.sort((x,y)=>x[1]-y[1]).forEach(([m,n,s])=>{const p=place(n);who.append(el('span','','@'+m+(same||!s?'':' · '+s)+' · '+p.c+'반 '+p.d+'번 책상'))});
       it.append(who);box.append(it)})});
   $('dexEmpty').hidden=places.size>0;
 }
