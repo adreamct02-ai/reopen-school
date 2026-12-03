@@ -75,6 +75,7 @@ details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:700}
 details p{margin:8px 0 0}
 a{color:inherit}
+.dexitem{padding:10px 0;border-top:1px solid var(--line)}.dexitem:first-child{border-top:0}.dexitem b{font-size:16px}.dexitem .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dexitem .who span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -87,6 +88,7 @@ a{color:inherit}
   <nav role="tablist">
     <button type="button" id="tabSeat" role="tab" aria-selected="true">내 자리</button>
     <button type="button" id="tabSchool" role="tab" aria-selected="false">학교 현황</button>
+    <button type="button" id="tabDex" role="tab" aria-selected="false">역할 도감</button>
     <button type="button" id="tabFaq" role="tab" aria-selected="false">안내</button>
   </nav>
 
@@ -131,6 +133,11 @@ a{color:inherit}
     <div class="panel"><h2>우리 학교 역할</h2><div class="roles" id="roles"></div><p class="small" id="rolesEmpty" hidden>아직 역할이 없어요. 댓글에 하고 싶은 역할을 써 주세요.</p></div>
   </section>
 
+  <section id="viewDex" hidden>
+    <div class="panel"><h2>역할 도감</h2>
+      <p class="small">학교에 들어온 역할이에요. 댓글에 자리랑 하고 싶은 역할을 같이 쓰면 여기에 실려요. 예) D, 매점 사장</p>
+      <div id="dex"></div><p class="small" id="dexEmpty" hidden>아직 역할이 없어요. 첫 번째 역할이 되어 주세요.</p></div>
+  </section>
   <section id="viewFaq" hidden>
     <div class="panel">
       <h2>자주 묻는 질문</h2>
@@ -220,17 +227,28 @@ function drawSchool(){
   sorted.forEach(([k,v])=>box.append(el('span','',k+' '+v+'명')));
   $('rolesEmpty').hidden=sorted.length>0;
 }
+function drawDex(){
+  const rows=DATA?DATA.rows:[], by=new Map();
+  for(const [,n,m,r] of rows){if(!r)continue;if(!by.has(r))by.set(r,[]);by.get(r).push([m,n])}
+  const box=$('dex'); box.textContent='';
+  [...by].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')).forEach(([role,list])=>{
+    const it=el('div','dexitem');it.append(el('b','',role+(list.length>1?' ('+list.length+'명)':'')));
+    const who=el('div','who');list.sort((a,b)=>a[1]-b[1]).forEach(([m,n])=>who.append(el('span','','@'+m+' · '+n+'번')));
+    it.append(who);box.append(it)});
+  $('dexEmpty').hidden=by.size>0;
+}
 function tab(name){
-  for(const [n,v] of [['Seat','viewSeat'],['School','viewSchool'],['Faq','viewFaq']]){$(v).hidden=n!==name;$('tab'+n).setAttribute('aria-selected',n===name)}
+  for(const [n,v] of [['Seat','viewSeat'],['School','viewSchool'],['Dex','viewDex'],['Faq','viewFaq']]){$(v).hidden=n!==name;$('tab'+n).setAttribute('aria-selected',n===name)}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();find($('q').value)});
 $('tabSeat').addEventListener('click',()=>tab('Seat'));
 $('tabSchool').addEventListener('click',()=>tab('School'));
+$('tabDex').addEventListener('click',()=>tab('Dex'));
 $('tabFaq').addEventListener('click',()=>tab('Faq'));
 for(let d=1;d<=25;d++){const s=SEATS.find(x=>x[1]===d);$('guide').append(el('div','desk'+(s?' pick':''),s?s[0]:''))}
 SEATS.forEach(([k,,name,desc])=>{const li=el('li'),body=el('div');body.append(el('b','',name),el('span','',desc));li.append(el('span','letter',k),body);$('seatList').append(li)});
-drawSchool();
-load().then(()=>{drawSchool();const q=new URLSearchParams(location.search).get('id');if(q){$('q').value=q;find(q)}}).catch(()=>{$('msg').textContent='명단을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'});
+drawSchool();drawDex();
+load().then(()=>{drawSchool();drawDex();if(new URLSearchParams(location.search).get('tab')==='dex')tab('Dex');const q=new URLSearchParams(location.search).get('id');if(q){$('q').value=q;find(q)}}).catch(()=>{$('msg').textContent='명단을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'});
 </script>
 </body>
 </html>
